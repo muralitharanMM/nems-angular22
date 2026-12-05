@@ -1,0 +1,45 @@
+
+@if (selectedNetworkElement(); as ne) {
+  <div class="details-card">
+
+    <h2>Network Element Details</h2>
+
+    <h3>Basic Information</h3>
+
+    <p><strong>ID:</strong> {{ ne.id }}</p>
+    <p><strong>Name:</strong> {{ ne.name }}</p>
+    <p><strong>Type:</strong> {{ ne.type }}</p>
+    <p><strong>IP Address:</strong> {{ ne.ipAddress }}</p>
+    <p><strong>Vendor:</strong> {{ ne.vendor }}</p>
+    <p><strong>Model:</strong> {{ ne.model }}</p>
+    <p><strong>Location:</strong> {{ ne.location }}</p>
+    <p><strong>Description:</strong> {{ ne.description }}</p>
+    <p><strong>Status:</strong> {{ ne.status }}</p>
+
+    <h3>Protocol Configuration</h3>
+
+    @for (protocol of ne.protocols; track protocol.id) {
+      <p><strong>Protocol:</strong> {{ protocol.protocolType }}</p>
+      <p><strong>SNMP Version:</strong> {{ protocol.snmpVersion ?? 'N/A' }}</p>
+      <p><strong>Port:</strong> {{ protocol.port }}</p>
+      <p><strong>Timeout:</strong> {{ protocol.timeoutMs }} ms</p>
+      <p><strong>Retry Count:</strong> {{ protocol.retryCount }}</p>
+      <p><strong>Enabled:</strong> {{ protocol.enabled ? 'Yes' : 'No' }}</p>
+    }
+
+    <h3>Audit Information</h3>
+
+    <p><strong>Created At:</strong> {{ ne.createdAt }}</p>
+    <p><strong>Updated At:</strong> {{ ne.updatedAt }}</p>
+
+    <button type="button" (click)="selectedNetworkElement.set(null)">
+      Close
+    </button>
+
+  </div>
+} @else {
+	<app-network-element-form (elementCreated)="refreshNetworkElementList()" />
+}
+
+<hr>
+<app-network-element-list (editRequested)="onEditRequested($event)"  (viewRequested)="onViewRequested($event)" />

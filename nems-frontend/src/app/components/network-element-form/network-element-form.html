@@ -1,0 +1,147 @@
+<section class="form-card">
+  <div class="form-header">
+    <h2>
+  		{{ editId() !== null ? 'Edit Network Element' : 'Register Network Element' }}
+	</h2>
+    <p>Add a network device and configure its management protocol.</p>
+  </div>
+
+  <form (ngSubmit)="onSubmit()" #neForm="ngForm">
+
+    <h3>Device Information</h3>
+
+    <div class="form-grid">
+
+      <div class="field">
+        <label>Name *</label>
+        <input name="name" [(ngModel)]="networkElement.name" required>
+      </div>
+
+      <div class="field">
+        <label>Device Type</label>
+        <select name="type" [(ngModel)]="networkElement.type">
+          <option value="ROUTER">Router</option>
+          <option value="SWITCH">Switch</option>
+          <option value="FIREWALL">Firewall</option>
+          <option value="SERVER">Server</option>
+          <option value="BASE_STATION">Base Station</option>
+          <option value="OTHER">Other</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>IP Address *</label>
+        <input name="ipAddress"
+               [(ngModel)]="networkElement.ipAddress" required>
+      </div>
+
+      <div class="field">
+        <label>Vendor</label>
+        <input name="vendor" [(ngModel)]="networkElement.vendor">
+      </div>
+
+      <div class="field">
+        <label>Model</label>
+        <input name="model" [(ngModel)]="networkElement.model">
+      </div>
+
+      <div class="field">
+        <label>Location</label>
+        <input name="location" [(ngModel)]="networkElement.location">
+      </div>
+
+      <div class="field">
+        <label>Status</label>
+        <select name="status" [(ngModel)]="networkElement.status">
+          <option value="ACTIVE">Active</option>
+          <option value="INACTIVE">Inactive</option>
+          <option value="MAINTENANCE">Maintenance</option>
+        </select>
+      </div>
+
+      <div class="field description-field">
+        <label>Description</label>
+        <textarea name="description"
+                  [(ngModel)]="networkElement.description"
+                  rows="3"></textarea>
+      </div>
+
+    </div>
+
+    <h3>Protocol Configuration</h3>
+
+    <div class="form-grid">
+
+      <div class="field">
+        <label>Protocol</label>
+        <select name="protocolType"
+                [(ngModel)]="networkElement.protocolType"
+                (ngModelChange)="onProtocolChange()">
+          <option value="SNMP">SNMP</option>
+          <option value="NETCONF">NETCONF</option>
+          <option value="SSH">SSH</option>
+          <option value="RESTCONF">RESTCONF</option>
+        </select>
+      </div>
+
+      @if (networkElement.protocolType === 'SNMP') {
+        <div class="field">
+          <label>SNMP Version</label>
+          <select name="snmpVersion"
+                  [(ngModel)]="networkElement.snmpVersion">
+            <option value="V1">V1</option>
+            <option value="V2C">V2C</option>
+            <option value="V3">V3</option>
+          </select>
+        </div>
+      }
+
+      <div class="field">
+        <label>Port</label>
+        <input type="number" name="port"
+               [(ngModel)]="networkElement.port">
+      </div>
+
+      <div class="field">
+        <label>Timeout (ms)</label>
+        <input type="number" name="timeoutMs"
+               [(ngModel)]="networkElement.timeoutMs">
+      </div>
+
+      <div class="field">
+        <label>Retry Count</label>
+        <input type="number" name="retryCount"
+               [(ngModel)]="networkElement.retryCount">
+      </div>
+
+    </div>
+
+    <label class="checkbox-field">
+      <input type="checkbox" name="protocolEnabled"
+             [(ngModel)]="networkElement.protocolEnabled">
+      Protocol Enabled
+    </label>
+
+    <div class="form-actions">
+      <button type="submit" [disabled]="neForm.invalid">
+  		{{ editId() !== null ? 'Update Network Element' : 'Register Network Element' }}
+		</button>
+		
+		@if (editId() !== null) {
+		  <button type="button" class="cancel-btn" (click)="cancelEdit()">
+		    Cancel
+		  </button>
+		}
+
+    </div>
+
+  </form>
+
+  @if (message()) {
+    <p class="success-message">{{ message() }}</p>
+  }
+
+  @if (errorMessage()) {
+    <p class="error-message">{{ errorMessage() }}</p>
+  }
+</section>

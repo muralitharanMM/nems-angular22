@@ -1,0 +1,51 @@
+<h2>Network Elements</h2>
+
+@if (loading()) {
+  <p>Loading Network Elements...</p>
+}
+@else if (errorMessage()) {
+  <p>{{ errorMessage() }}</p>
+}
+@else if (networkElements().length === 0) {
+  <p>No Network Elements found.</p>
+}
+@else {
+  <table border="">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Type</th>
+        <th>IP Address</th>
+        <th>Vendor</th>
+        <th>Model</th>
+        <th>Status</th>
+        <th>Protocol</th>
+        <th>action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (ne of networkElements(); track ne.id) {
+        <tr>
+          <td>{{ ne.id }}</td>
+          <td>{{ ne.name }}</td>
+          <td>{{ ne.type }}</td>
+          <td>{{ ne.ipAddress }}</td>
+          <td>{{ ne.vendor }}</td>
+          <td>{{ ne.model }}</td>
+          <td>{{ ne.status }}</td>
+          <td>
+            @for (protocol of ne.protocols; track protocol.id) {
+              {{ protocol.protocolType }}
+            }
+          </td>
+          <td>
+	          <button type="button" class="view-btn" (click)="viewRequested.emit(ne)">View</button>
+  			<button type="button" class="edit-btn" (click)="editRequested.emit(ne)" >Edit</button>
+             <button type="button" class="delete-btn" (click)="deleteNetworkElement(ne)">Delete</button></td>
+        </tr>
+      }
+    </tbody>
+  </table>
+}

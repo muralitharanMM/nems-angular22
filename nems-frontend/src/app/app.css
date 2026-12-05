@@ -1,0 +1,73 @@
+
+.application-container {
+  min-height: 100vh;
+  background: #f4f6f9;
+}
+
+.header {
+  background: #163b65;
+  color: white;
+  padding: 20px 40px;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.header span {
+  font-size: 14px;
+}
+
+.content {
+  padding: 40px;
+}
+
+.status-card {
+  background: white;
+  padding: 25px;
+  margin-top: 25px;
+  max-width: 500px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.status-card h3 {
+  color: #163b65;
+}
+
+.details-card {
+  max-width: 850px;
+  margin: 20px auto;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: #f9fafb;
+  box-sizing: border-box;
+}
+
+.details-card h2 {
+  font-size: 20px;
+  color: #1d4ed8;
+}
+
+.details-card h3 {
+   font-size: 15px;
+  margin-top: 18px;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 6px;
+}
+
+.details-card p {
+  font-size: 14px;
+  margin: 10px 0;
+}
+
+.details-card button {
+  background: #64748b;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 5px;
+  cursor: pointer;
+}
