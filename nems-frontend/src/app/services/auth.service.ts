@@ -15,6 +15,19 @@ export class AuthService {
 	
 	constructor(private http:HttpClient){}
 	
+	
+	private loadCurrentUser(): void {
+	  const storedUser = localStorage.getItem('current_user');
+
+	  if (storedUser) {
+	    try {
+	      this.currentUser.set(JSON.parse(storedUser) as LoginResponse);
+	    } catch {
+	      this.logout();
+	    }
+	  }
+	}
+	
 	login(request: LoginRequest): Observable<LoginResponse>{
 		
 		return this.http.post<LoginResponse>(`${this.apiUrl}/login`,request)
@@ -49,6 +62,10 @@ export class AuthService {
 
 	isLoggedIn(): boolean {
 	  return !!this.getToken();
+	}
+	
+	whenRefresh(): void {
+		
 	}
 
 }
