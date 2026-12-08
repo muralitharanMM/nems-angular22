@@ -1,5 +1,9 @@
 import { Component, inject, signal, viewChild } from '@angular/core';
 
+import { Router } from '@angular/router';
+import { AuthService } from '../../services/auth.service';
+
+
 import { NetworkElementList } from '../network-element-list/network-element-list';
 import { NetworkElementForm } from '../network-element-form/network-element-form';
 import { NetworkElement } from '../../models/network-element.model';
@@ -17,6 +21,9 @@ export class NetworkElementPage {
   networkElementForm = viewChild(NetworkElementForm);
 
   selectedNetworkElement = signal<NetworkElement | null>(null);
+  
+  private authService = inject(AuthService);
+  private router = inject(Router);
 
   refreshNetworkElementList(): void {
     this.networkElementList()?.refresh();
@@ -29,6 +36,11 @@ export class NetworkElementPage {
 
   onViewRequested(ne: NetworkElement): void {
     this.selectedNetworkElement.set(ne);
+  }
+  
+  logout(): void {
+    this.authService.logout();
+    this.router.navigate(['/login']);
   }
 
 }
