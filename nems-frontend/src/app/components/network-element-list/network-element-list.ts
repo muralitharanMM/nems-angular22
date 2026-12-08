@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal, output } from '@angular/core';
+import { Component, OnInit, input,inject, signal, output } from '@angular/core';
 import { NetworkElementService } from '../../services/network-element.service';
 import { NetworkElement } from '../../models/network-element.model';
 
@@ -12,6 +12,9 @@ export class NetworkElementList implements OnInit {
 
   private service = inject(NetworkElementService);
 
+  canManage = input<boolean>(false);
+  canDelete = input<boolean>(false);
+  
   networkElements = signal<NetworkElement[]>([]);
   loading = signal(true);
   errorMessage = signal('');

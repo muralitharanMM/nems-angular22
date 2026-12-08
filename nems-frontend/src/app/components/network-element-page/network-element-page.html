@@ -47,14 +47,15 @@
   </div>
 
 } @else {
-
-  <app-network-element-form
-    (elementCreated)="refreshNetworkElementList()" />
-
+	@if(canManage()) {
+  		<app-network-element-form (elementCreated)="refreshNetworkElementList()" />
+	}
 }
 
 <hr>
 
 <app-network-element-list
+ [canManage]="canManage()"
+  [canDelete]="canDelete()"
   (editRequested)="onEditRequested($event)"
   (viewRequested)="onViewRequested($event)" />

@@ -42,8 +42,14 @@
           </td>
           <td>
 	          <button type="button" class="view-btn" (click)="viewRequested.emit(ne)">View</button>
+	          @if (canManage()) {
   			<button type="button" class="edit-btn" (click)="editRequested.emit(ne)" >Edit</button>
-             <button type="button" class="delete-btn" (click)="deleteNetworkElement(ne)">Delete</button></td>
+  			}
+  			@if (canDelete()) {
+             <button type="button" class="delete-btn" (click)="deleteNetworkElement(ne)">Delete</button>
+             }
+             </td>
+             
         </tr>
       }
     </tbody>

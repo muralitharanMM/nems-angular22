@@ -42,5 +42,14 @@ export class NetworkElementPage {
     this.authService.logout();
     this.router.navigate(['/login']);
   }
+  
+  canManage(): boolean {
+	return this.authService.hasRole('ADMIN') ||
+	this.authService.hasRole('OPERATOR')
+  }
+  
+  canDelete(): boolean {
+	return this.authService.hasRole('ADMIN')
+  }
 
 }
