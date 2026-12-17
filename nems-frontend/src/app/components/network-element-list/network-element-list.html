@@ -10,6 +10,10 @@
   <p>No Network Elements found.</p>
 }
 @else {
+<div class="table-wrapper">
+@if (deleteMessage()) {
+  <p class="success-message">{{ deleteMessage() }}</p>
+}
   <table border="">
     <thead>
       <tr>
@@ -46,7 +50,7 @@
   			<button type="button" class="edit-btn" (click)="editRequested.emit(ne)" >Edit</button>
   			}
   			@if (canDelete()) {
-             <button type="button" class="delete-btn" (click)="deleteNetworkElement(ne)">Delete</button>
+             <button type="button" class="delete-btn" (click)="confirmDelete(ne)">Delete</button>
              }
              </td>
              
@@ -54,4 +58,50 @@
       }
     </tbody>
   </table>
+  </div>
+  
+  @if (selectedForDelete(); as ne) {
+  <div class="modal-overlay">
+
+    <div class="delete-modal">
+
+      <div class="modal-icon">
+        <span>!</span>
+      </div>
+
+      <h3>Confirm Deletion</h3>
+
+      <p>
+        Are you sure you want to delete
+        <strong>{{ ne.name }}</strong>?
+      </p>
+
+      <p class="warning-text">
+        This action cannot be undone.
+      </p>
+
+      <div class="modal-actions">
+
+        <button
+          type="button"
+          class="cancel-modal-btn"
+          [disabled]="deleting()"
+          (click)="cancelDelete()">
+          Cancel
+        </button>
+
+        <button
+          type="button"
+          class="confirm-delete-btn"
+          [disabled]="deleting()"
+          (click)="deleteNetworkElement()">
+          {{ deleting() ? 'Deleting...' : 'Delete Network Element' }}
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+}
 }

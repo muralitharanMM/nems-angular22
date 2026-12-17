@@ -1,6 +1,7 @@
 .form-card {
-  max-width: 850px;
-  margin: 20px auto;
+  width: 100%;
+  max-width: none;
+  margin: 0;
   padding: 20px;
   border: 1px solid #ddd;
   border-radius: 8px;

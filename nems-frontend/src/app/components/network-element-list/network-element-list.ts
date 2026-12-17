@@ -16,9 +16,12 @@ export class NetworkElementList implements OnInit {
   canDelete = input<boolean>(false);
   
   networkElements = signal<NetworkElement[]>([]);
-  loading = signal(true);
+  
+  loading = signal(true);  
   errorMessage = signal('');
   deleteMessage = signal('');
+  selectedForDelete = signal<NetworkElement | null>(null);
+  deleting = signal(false);
   
   editRequested = output<NetworkElement>();
   viewRequested = output<NetworkElement>();
@@ -45,15 +48,29 @@ export class NetworkElementList implements OnInit {
     });
   }
   
-  deleteNetworkElement(ne: NetworkElement): void {
+  // Opens the confirmation modal
+  confirmDelete(ne: NetworkElement): void {
+    this.selectedForDelete.set(ne);
+  }
+ 
+  // Closes the modal
+  cancelDelete(): void {
+    if (!this.deleting()) {
+      this.selectedForDelete.set(null);
+    }
+  }
+  
+  // Executes deletion only after confirmation
+  deleteNetworkElement(): void {
+    const ne = this.selectedForDelete();
 
-    const confirmed = window.confirm(
-      `Are you sure you want to delete ${ne.name}?`
-    );
-
-    if (!confirmed) {
+    if (!ne || this.deleting()) {
       return;
     }
+
+    this.deleting.set(true);
+    this.errorMessage.set('');
+    this.deleteMessage.set('');
 
     this.service.delete(ne.id).subscribe({
       next: () => {
@@ -61,11 +78,18 @@ export class NetworkElementList implements OnInit {
           `Network Element ${ne.name} deleted successfully`
         );
 
+        this.selectedForDelete.set(null);
+        this.deleting.set(false);
         this.loadNetworkElements();
       },
       error: (error) => {
         console.error('Delete failed', error);
-        this.errorMessage.set('Unable to delete Network Element');
+
+        this.errorMessage.set(
+          'Unable to delete Network Element'
+        );
+
+        this.deleting.set(false);
       }
     });
   }
